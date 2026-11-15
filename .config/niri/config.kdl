@@ -1,8 +1,4 @@
-// include DankMaterialShell stuff
-include "dms.kdl"
-
-// include local user overrides
-include optional=true "local.kdl"
+include "noctalia.kdl"
 
 prefer-no-csd
 
@@ -11,7 +7,7 @@ environment {
 }
 
 spawn-at-startup "awww-daemon"
-spawn-at-startup "dankcal"
+spawn-sh-at-startup "sleep 1 && noctalia"
 
 input {
     keyboard {
@@ -31,6 +27,8 @@ binds {
     Mod+V { toggle-window-floating; }
     Mod+F { fullscreen-window; }
     Mod+W { switch-preset-column-width; }
+    Mod+Space {spawn "noctalia" "msg" "panel-toggle" "launcher";}
+    Mod+Shift+S {spawn "noctalia" "msg" "screenshot-region";}
 
     Mod+WheelScrollDown cooldown-ms=500 { focus-workspace-down; }
     Mod+WheelScrollUp cooldown-ms=500 { focus-workspace-up; }
@@ -52,6 +50,26 @@ layout {
 
 window-rule {
     clip-to-geometry true
+    geometry-corner-radius 12
+    draw-border-with-background false
+    background-effect {
+        blur true
+        noise 0.05
+    }
 }
 
-include "noctalia.kdl"
+window-rule {
+    match is-active=true app-id=r#"^com\.mitchellh\.ghostty$"#
+    opacity 0.85
+}
+
+// Outputs specific to your desktop
+output "LG Electronics LG IPS QHD 209NTXR1Y034" {
+    scale 1.0
+    position x=0 y=0
+    variable-refresh-rate
+    focus-at-startup
+}
+output "Hewlett Packard HP 22cwa 6CM0340914" {
+    position x=2560 y=800
+}

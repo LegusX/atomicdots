@@ -7,7 +7,7 @@ environment {
 }
 
 spawn-at-startup "awww-daemon"
-spawn-at-startup "dankcal"
+spawn-sh-at-startup "sleep 1 && noctalia"
 
 input {
     keyboard {
@@ -27,6 +27,8 @@ binds {
     Mod+V { toggle-window-floating; }
     Mod+F { fullscreen-window; }
     Mod+W { switch-preset-column-width; }
+    Mod+Space {spawn "noctalia" "msg" "panel-toggle" "launcher";}
+    Mod+Shift+S {spawn "noctalia" "msg" "screenshot-region";}
 
     Mod+WheelScrollDown cooldown-ms=500 { focus-workspace-down; }
     Mod+WheelScrollUp cooldown-ms=500 { focus-workspace-up; }
@@ -53,7 +55,6 @@ window-rule {
     background-effect {
         blur true
         noise 0.05
-        saturation 3
     }
 }
 
