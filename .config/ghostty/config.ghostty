@@ -1,1 +1,3 @@
 theme = noctalia
+app-notifications = no-clipboard-copy,no-config-reload
+window-decoration = false
