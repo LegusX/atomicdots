@@ -15,15 +15,17 @@ input {
             options "caps:super"
         }
     }
-    focus-follows-mouse
+    {% if yadm.hostname != "beccatower" %}
+    focus-follows-mouse max-scroll-amount="0%"
     warp-mouse-to-focus
+    {% endif %}
 }
 
 binds {
     Mod+Q { spawn "ghostty"; }
     Mod+C { close-window; }
     Mod+M { quit; }
-    Mod+E { spawn "nautilus" "-w"; }
+    Mod+E { spawn "luciole"; }
     Mod+V { toggle-window-floating; }
     Mod+F { fullscreen-window; }
     Mod+W { switch-preset-column-width; }
