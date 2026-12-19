@@ -14,8 +14,12 @@ input {
         xkb {
             options "caps:super"
         }
+        numlock
     }
-    focus-follows-mouse
+    touchpad {
+        natural-scroll
+    }
+    focus-follows-mouse max-scroll-amount="0%"
     warp-mouse-to-focus
 }
 
@@ -23,7 +27,7 @@ binds {
     Mod+Q { spawn "ghostty"; }
     Mod+C { close-window; }
     Mod+M { quit; }
-    Mod+E { spawn "nautilus" "-w"; }
+    Mod+E { spawn "luciole"; }
     Mod+V { toggle-window-floating; }
     Mod+F { fullscreen-window; }
     Mod+W { switch-preset-column-width; }
@@ -61,15 +65,4 @@ window-rule {
 window-rule {
     match is-active=true app-id=r#"^com\.mitchellh\.ghostty$"#
     opacity 0.85
-}
-
-// Outputs specific to your desktop
-output "LG Electronics LG IPS QHD 209NTXR1Y034" {
-    scale 1.0
-    position x=0 y=0
-    variable-refresh-rate
-    focus-at-startup
-}
-output "Hewlett Packard HP 22cwa 6CM0340914" {
-    position x=2560 y=800
 }
