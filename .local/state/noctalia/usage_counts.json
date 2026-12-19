@@ -1,0 +1,27 @@
+{
+  "Applications": {
+    "/usr/share/applications/blueman-manager.desktop": 1,
+    "/usr/share/applications/com.microsoft.VSCode.desktop": 3,
+    "/usr/share/applications/com.mitchellh.ghostty.desktop": 1,
+    "/usr/share/applications/dev.noctalia.luciole.desktop": 2,
+    "/usr/share/applications/org.mozilla.firefox.desktop": 43,
+    "/var/home/logan/.local/share/applications/jetbrains-rider-eac466e8-9db5-42c1-96be-ddc29df319c2.desktop": 13,
+    "/var/home/logan/.local/share/flatpak/exports/share/applications/io.github.Amethyst.ModManager.desktop": 10,
+    "/var/lib/flatpak/exports/share/applications/ai.opencode.opencode.desktop": 5,
+    "/var/lib/flatpak/exports/share/applications/com.github.Matoking.protontricks.desktop": 1,
+    "/var/lib/flatpak/exports/share/applications/com.github.tchx84.Flatseal.desktop": 2,
+    "/var/lib/flatpak/exports/share/applications/com.jetbrains.Rider.desktop": 2,
+    "/var/lib/flatpak/exports/share/applications/com.orcaslicer.OrcaSlicer.desktop": 1,
+    "/var/lib/flatpak/exports/share/applications/com.spotify.Client.desktop": 16,
+    "/var/lib/flatpak/exports/share/applications/com.usebottles.bottles.desktop": 1,
+    "/var/lib/flatpak/exports/share/applications/com.valvesoftware.Steam.desktop": 36,
+    "/var/lib/flatpak/exports/share/applications/dev.vencord.Vesktop.desktop": 17,
+    "/var/lib/flatpak/exports/share/applications/io.github.giantpinkrobots.bootqt.desktop": 1,
+    "/var/lib/flatpak/exports/share/applications/io.github.kolunmi.Bazaar.desktop": 8,
+    "/var/lib/flatpak/exports/share/applications/io.missioncenter.MissionCenter.desktop": 1,
+    "/var/lib/flatpak/exports/share/applications/md.obsidian.Obsidian.desktop": 5,
+    "/var/lib/flatpak/exports/share/applications/org.fedoraproject.MediaWriter.desktop": 2,
+    "/var/lib/flatpak/exports/share/applications/org.libreoffice.LibreOffice.impress.desktop": 1,
+    "/var/lib/flatpak/exports/share/applications/org.libreoffice.LibreOffice.writer.desktop": 10
+  }
+}
