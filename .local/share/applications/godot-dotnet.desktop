@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
 Name=Godot .NET
-Exec=distrobox enter godot -- /home/logan/Apps/godot/godot
+Exec=distrobox enter godot -- /var/home/logan/Apps/godot/godot
 Categories=Development;
