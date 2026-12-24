@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Rider (godot box)
+Exec=distrobox enter godot -- /home/logan/.local/share/JetBrains/Toolbox/apps/rider/bin/rider
+Categories=Development;
