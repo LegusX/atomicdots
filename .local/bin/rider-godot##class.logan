@@ -1,0 +1,47 @@
+#!/bin/bash
+RIDER="$HOME/.local/share/JetBrains/Toolbox/scripts/rider"   # same launcher path as before
+echo "$@" >> /tmp/rider-godot-args.log  # temporary, for debugging
+
+find_sln() {
+  local d
+  d="$(realpath "$1")"
+  [ -f "$d" ] && d="$(dirname "$d")"
+  while [ "$d" != "/" ]; do
+    for s in "$d"/*.slnx "$d"/*.sln; do
+      [ -f "$s" ] && { echo "$s"; return; }
+    done
+    d="$(dirname "$d")"
+  done
+}
+
+args=()
+for a in "$@"; do
+  if [ -d "$a" ] && [ -f "$a/project.godot" ]; then
+    sln="$(find_sln "$a")"; args+=("${sln:-$a}")
+  elif [[ "$a" == *.csproj ]] || { [[ "$a" == *.sln || "$a" == *.slnx ]] && [ ! -f "$a" ]; }; then
+    sln="$(find_sln "$a")"; args+=("${sln:-$a}")
+  else
+    args+=("$a")
+  fi
+done
+
+echo "final: ${args[*]}" >> /tmp/rider-godot-args.log
+
+# niri lives on the host, so reach it through distrobox-host-exec from the container
+host() { if [ -n "$CONTAINER_ID" ]; then distrobox-host-exec "$@"; else "$@"; fi; }
+
+if [ -n "$CONTAINER_ID" ]; then
+  setsid -f "$RIDER" "${args[@]}" >/dev/null 2>&1
+else
+  setsid -f distrobox enter godot -- "$RIDER" "${args[@]}" >/dev/null 2>&1
+fi
+
+# wait up to ~30s for the Rider window to exist, then focus it
+for _ in $(seq 1 60); do
+  id=$(host niri msg --json windows | jq -r '[.[] | select((.app_id // "") | test("rider"; "i"))][0].id // empty')
+  if [ -n "$id" ]; then
+    host niri msg action focus-window --id "$id"
+    break
+  fi
+  sleep 0.5
+done
